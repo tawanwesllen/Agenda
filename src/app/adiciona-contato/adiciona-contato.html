@@ -1,0 +1,63 @@
+<div class="container">
+  <h2>Adicionar Novo Contato</h2>
+  
+  <form [formGroup]="contatoForm" (ngSubmit)="adicionarContato()">
+    
+    <div class="form-group">
+      <label for="nome">Nome:</label>
+      <input id="nome" type="text" formControlName="nome" placeholder="Digite o nome completo">
+    </div>
+
+    <div class="form-group">
+      <label for="telefone">Telefone:</label>
+      <input id="telefone" type="text" formControlName="telefone" placeholder="(00) 00000-0000">
+    </div>
+
+    <div class="form-group">
+      <label for="email">E-mail:</label>
+      <input id="email" type="email" formControlName="email" placeholder="email@exemplo.com">
+    </div>
+
+    <div class="form-group">
+      <label for="aniversario">Aniversário:</label>
+      <input id="aniversario" type="date" formControlName="aniversario">
+    </div>
+
+    <div class="form-group">
+      <label for="tipo">Tipo de Contato:</label>
+      <select id="tipo" formControlName="tipo">
+        <option *ngFor="let tipo of tiposDeContato" [value]="tipo">{{ tipo }}</option>
+      </select>
+    </div>
+
+    <button type="submit" [disabled]="contatoForm.invalid">Salvar Contato</button>
+  </form>
+
+  <hr>
+
+  <h2>Lista de Contatos</h2>
+  
+  <table border="1" style="width: 100%; text-align: left; border-collapse: collapse;">
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>Telefone</th>
+        <th>E-mail</th>
+        <th>Aniversário</th>
+        <th>Tipo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let contato of contatos">
+        <td>{{ contato.nome }}</td>
+        <td>{{ contato.telefone }}</td>
+        <td>{{ contato.email }}</td>
+        <td>{{ contato.aniversario }}</td>
+        <td>{{ contato.tipo }}</td>
+      </tr>
+      <tr *ngIf="contatos.length === 0">
+        <td colspan="5" style="text-align: center;">Nenhum contato cadastrado ainda.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
