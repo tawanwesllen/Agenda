@@ -1,50 +1,40 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angular/forms';
-import { Contato, TipoContato } from '../models/contato.model';
+import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-adiciona-contato',
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
-  templateUrl: './adiciona-contato.html',
-  styleUrls: ['./adiciona-contato.css']
+  templateUrl: './adiciona-contato.html'
 })
 export class AdicionaContatoComponent {
-  contatos: Contato[] = [];
-  tiposDeContato: TipoContato[] = ['Amigo', 'Família', 'Trabalho', 'Outro'];
 
-  contatoForm = new FormGroup({
-    nome: new FormControl('', Validators.required),
-    telefone: new FormControl('', Validators.required),
-    email: new FormControl('', [Validators.required, Validators.email]),
-    aniversario: new FormControl('', Validators.required),
-    tipo: new FormControl('Outro' as TipoContato, Validators.required)
-  });
+  contatoForm: FormGroup;
 
-  adicionarContato() {
+  tiposDeContato: string[] = [
+    'Família',
+    'Trabalho',
+    'Amigo',
+    'Outro'
+  ];
+
+  contatos: any[] = [];
+
+  constructor(private fb: FormBuilder) {
+    this.contatoForm = this.fb.group({
+      nome: ['', Validators.required],
+      telefone: ['', Validators.required],
+      email: ['', [Validators.required, Validators.email]],
+      aniversario: [''],
+      tipo: ['', Validators.required]
+    });
+  }
+
+  adicionarContato(): void {
     if (this.contatoForm.valid) {
-      const formValues = this.contatoForm.value;
-      
-      const novoContato = new Contato(
-        formValues.nome!,
-        formValues.telefone!,
-        formValues.email!,
-        formValues.aniversario!,
-        formValues.tipo as TipoContato
-      );
-
-      this.contatos.push(novoContato);
-      
-      this.contatoForm.reset({
-        nome: '',
-        telefone: '',
-        email: '',
-        aniversario: '',
-        tipo: 'Outro' as TipoContato
-      });
-    } else {
-      alert("Por favor, preencha todos os campos corretamente.");
+      this.contatos.push(this.contatoForm.value);
+      this.contatoForm.reset();
     }
   }
 }
